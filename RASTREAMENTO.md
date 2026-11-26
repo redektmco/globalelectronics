@@ -9,7 +9,7 @@ A página carrega o GTM `GTM-MQMCH9QB` (o mesmo da LP antiga, em `site.json → 
 | `clique_ver_opcoes` | Clique no botão "Ver opções de cubas" | `cta_local` = `hero` |
 | `visualizacao_produtos` | Vitrine aparece na tela (1 vez por visita) | |
 | `clique_whatsapp` | Qualquer botão de WhatsApp | `whatsapp_tipo` (`produto` ou `geral`), `whatsapp_local` (`vitrine`, `demonstracao`, `cabecalho`, `cta_final`, `flutuante`), `modelo` (ex.: `6,5 L`), `modelo_id` (ex.: `cuba-6-5l`), `valor`, `moeda` |
-| `video_interacao` | Play no vídeo (YouTube ou MP4); no MP4 também `pause`, `25%`, `50%`, `75%`, `fim` | `video_acao`, `video_local` (`hero`/`demonstracao`), `video_titulo`, `video_id` |
+| `video_interacao` | Vídeo do hero começou sozinho (`autoplay`), `ativar_som`/`desativar_som` no botão do iPhone, play nos vídeos da demonstração; no MP4 também `pause`, `25%`, `50%`, `75%`, `fim` | `video_acao`, `video_local` (`hero`/`demonstracao`), `video_titulo`, `video_id` |
 | `filtro_capacidade` | Clique nos filtros da vitrine | `filtro` |
 
 Os vídeos do YouTube carregam com `enablejsapi=1`, então o acionador nativo **Vídeo do YouTube** do GTM também funciona para progresso (10/25/50/75/100%).

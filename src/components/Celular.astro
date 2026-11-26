@@ -1,0 +1,60 @@
+---
+interface Props { youtube?: string; mp4?: string; titulo: string; poster?: string; local: string }
+const { youtube = '', mp4 = '', titulo, poster = '', local } = Astro.props;
+const capa = poster || (youtube ? `https://i.ytimg.com/vi/${youtube}/maxresdefault.jpg` : '');
+---
+<div class="cel" data-celular data-local={local} data-titulo={titulo} data-youtube={youtube}>
+  <span class="cel-botao cel-acao" aria-hidden="true"></span>
+  <span class="cel-botao cel-vol1" aria-hidden="true"></span>
+  <span class="cel-botao cel-vol2" aria-hidden="true"></span>
+  <span class="cel-botao cel-power" aria-hidden="true"></span>
+  <div class="cel-tela">
+    {mp4 ? (
+      <video class="cel-midia" src={mp4} poster={capa || undefined} autoplay muted loop playsinline preload="auto" title={titulo} data-video-mp4 data-cel-video></video>
+    ) : (
+      <>
+        {capa && <img class="cel-capa" src={capa} alt="" width="1280" height="720" fetchpriority="high" decoding="async" />}
+        <div class="cel-frame" data-cel-frame></div>
+      </>
+    )}
+    <span class="cel-ilha" aria-hidden="true"></span>
+    <button type="button" class="cel-som" data-cel-som aria-pressed="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="cel-som-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="cel-som-off" d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+      <span data-cel-som-txt>Ativar som</span>
+    </button>
+  </div>
+</div>
+<style>
+  .cel {
+    --w: 300px;
+    position: relative; width: var(--w); aspect-ratio: 9 / 19.3; flex: none;
+    padding: calc(var(--w) * 0.035); border-radius: calc(var(--w) * 0.17);
+    background:
+      linear-gradient(135deg, #e9ecef 0%, #9aa3ad 18%, #f4f6f8 34%, #7f8994 52%, #d6dbe0 70%, #8a949e 86%, #eef1f3 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.55),
+      inset 0 0 0 calc(var(--w) * 0.012) #2a2f36,
+      0 2px 6px rgb(0 0 0 / 0.2),
+      0 40px 80px -20px rgb(0 8 20 / 0.6);
+  }
+  .cel-tela { position: relative; height: 100%; border-radius: calc(var(--w) * 0.135); overflow: hidden; background: #000; box-shadow: 0 0 0 calc(var(--w) * 0.012) #050608; isolation: isolate; }
+  .cel-capa, .cel-midia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cel-capa { transition: opacity 600ms ease; }
+  .cel.tocando .cel-capa { opacity: 0; }
+  .cel-frame { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .cel-frame :global(iframe) { position: absolute; top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 16 / 9; transform: translateX(-50%); border: 0; opacity: 0; transition: opacity 600ms ease; }
+  .cel.tocando .cel-frame :global(iframe) { opacity: 1; }
+  .cel-ilha { position: absolute; z-index: 3; top: calc(var(--w) * 0.035); left: 50%; width: 32%; height: calc(var(--w) * 0.095); transform: translateX(-50%); border-radius: 999px; background: #000; }
+  .cel-botao { position: absolute; background: linear-gradient(90deg, #6f7882, #c9cfd5 60%, #8a939c); border-radius: 2px; }
+  .cel-acao { left: -3px; top: 17%; width: 4px; height: 5%; }
+  .cel-vol1 { left: -3px; top: 25%; width: 4px; height: 9%; }
+  .cel-vol2 { left: -3px; top: 36%; width: 4px; height: 9%; }
+  .cel-power { right: -3px; top: 28%; width: 4px; height: 13%; }
+  .cel-som { position: absolute; z-index: 4; left: 50%; bottom: 7%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 999px; background: rgb(12 22 36 / 0.62); color: #fff; font-weight: 700; font-size: 0.82rem; white-space: nowrap; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background-color 160ms ease, transform 120ms var(--sai); }
+  .cel-som:hover { background: rgb(12 22 36 / 0.8); }
+  .cel-som:active { transform: translateX(-50%) scale(0.96); }
+  .cel-som .cel-som-on { display: none; }
+  .cel-som[aria-pressed='true'] .cel-som-on { display: inline; }
+  .cel-som[aria-pressed='true'] .cel-som-off { display: none; }
+  @media (prefers-reduced-transparency: reduce) { .cel-som { background: #0c1624; backdrop-filter: none; } }
+</style>

@@ -98,7 +98,7 @@ components:
 
 Loja de uma página dentro da identidade que a Global Electronics já usa: barra azul com o logo branco, campos azuis drenados na abertura e no fechamento, e o miolo comercial em branco e gelo, onde o inox das cubas é o protagonista. O visitante vê a cuba funcionando, compara capacidade e preço em cards de e-commerce e chama no WhatsApp com a capacidade já escrita na mensagem. A emoção é confiança técnica: nada de exagero, produto real e preço real primeiro.
 
-Elementos próprios: a moldura de inox escovado (degradê prata) em volta do vídeo, as ondas ultrassônicas concêntricas que saem dele, e os cards de produto no padrão de loja (selo, "% Off" em itálico, galeria com setas, nome em caixa alta, De/Por, parcelas).
+Elementos próprios: o iPhone em CSS (moldura de titânio em degradê prata) com o vídeo vertical, as ondas ultrassônicas concêntricas que saem dele, e os cards de produto no padrão de loja (selo, "% Off" em itálico, galeria com setas, nome em caixa alta, De/Por, parcelas).
 
 ## Colors
 
@@ -131,7 +131,7 @@ Montserrat variável (fonte da LP anterior), auto-hospedada. Hierarquia por peso
 
 ## Layout
 
-Largura máxima 1200 px com gutter fluido. Seções com 64–112 px de respiro. Vitrine em 4 colunas, 3 abaixo de 1100 px e 2 no celular (padrão de loja). Hero centrado em coluna: título, subtítulo, um botão, vídeo com metade sobre o azul e metade sobre o branco, sempre inteiro dentro de 1440×900.
+Largura máxima 1200 px com gutter fluido. Seções com 64–112 px de respiro. Vitrine em 4 colunas, 3 abaixo de 1100 px e 2 no celular (padrão de loja). Hero em duas colunas no desktop: título, subtítulo e um botão à esquerda; iPhone com vídeo vertical em autoplay mudo à direita, inteiro dentro de 1440×900 e avançando sobre o branco. No celular, empilhado e centralizado.
 
 ## Elevation & Depth
 
@@ -152,8 +152,11 @@ Selo à esquerda, "% Off" em itálico à direita (desce para a linha do preço n
 ### Navigation
 Barra azul translúcida fixa com âncoras (desktop) e botão branco "Falar com especialista".
 
-### Moldura de vídeo (assinatura)
-Capa leve com a miniatura do YouTube e botão de play branco; o iframe só carrega no clique. Ondas ultrassônicas concêntricas saem do centro do vídeo (estáticas com redução de movimento).
+### iPhone do hero (assinatura)
+Aparelho desenhado em CSS (titânio, ilha dinâmica, botões laterais). O vídeo vertical carrega depois do load, mudo e em loop; a capa só sai quando o player confirma que está tocando. Botão "Ativar som" em vidro escuro. Com redução de movimento não há autoplay e o botão vira "Assistir vídeo". Ondas ultrassônicas concêntricas saem do aparelho.
+
+### Fotos de produto
+Recortes em fundo branco sobre estúdio claro (degradê gelo com horizonte e sombra elíptica no chão), fundidos com `mix-blend-mode: multiply`.
 
 ## Do's and Don'ts
 

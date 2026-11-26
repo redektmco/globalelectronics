@@ -49,10 +49,10 @@ Para **adicionar** um modelo: copie um bloco, mude `id`, `pasta`, textos e preç
 
 ## Vídeo da primeira dobra (Fernando)
 
-Em `hero.video`:
-- Vídeo no YouTube: coloque o código do vídeo em `"youtube"` (o trecho depois de `v=` no link). Hoje está o unboxing já publicado, provisório.
-- Capa (imagem antes do play): `"poster"`, hoje `/video/capa-hero.jpg` (fotos da cuba 6,5 L). Para trocar, envie a imagem 16:9 para `public/video/` e mude o nome aqui. Vazio = usa a miniatura do YouTube.
-- Arquivo MP4 próprio: envie o arquivo para a pasta `public/` (ex.: `public/fernando.mp4`) e preencha `"mp4": "/fernando.mp4"`. O MP4 tem prioridade sobre o YouTube.
+O vídeo aparece dentro de um iPhone, na vertical, e começa sozinho e sem som (os navegadores só deixam tocar sozinho se estiver mudo). O visitante liga o som no botão "Ativar som". Em `hero.video`:
+- Vídeo no YouTube: coloque o código em `"youtube"` (o trecho depois de `v=` no link). Grave na vertical (9:16). Se o vídeo for horizontal, a página mostra só a faixa do meio. Hoje está o unboxing já publicado, provisório.
+- Arquivo MP4 próprio (recomendado, carrega mais rápido e sem a marca do YouTube): envie para `public/` (ex.: `public/fernando.mp4`, vertical, até ~10 MB) e preencha `"mp4": "/fernando.mp4"`. O MP4 tem prioridade sobre o YouTube.
+- Capa (aparece até o vídeo começar): `"posterVertical"`, imagem vertical em `public/video/`. Vazio = usa a imagem do próprio vídeo no YouTube.
 
 ## Vídeos da demonstração
 

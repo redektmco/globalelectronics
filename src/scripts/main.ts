@@ -71,6 +71,74 @@ document.querySelectorAll<HTMLVideoElement>('[data-video-mp4]').forEach((v) => {
   });
 });
 
+/* iPhone do hero: vídeo vertical em autoplay (mudo, exigência dos navegadores) */
+const cel = document.querySelector<HTMLElement>('[data-celular]');
+if (cel) {
+  const id = cel.dataset.youtube || '';
+  const frameBox = cel.querySelector<HTMLElement>('[data-cel-frame]');
+  const mp4 = cel.querySelector<HTMLVideoElement>('[data-cel-video]');
+  const som = cel.querySelector<HTMLButtonElement>('[data-cel-som]');
+  const somTxt = cel.querySelector<HTMLElement>('[data-cel-som-txt]');
+  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const base = { video_local: cel.dataset.local, video_titulo: cel.dataset.titulo, video_id: id || undefined };
+  let iframe: HTMLIFrameElement | null = null;
+  let comSom = false;
+
+  const montar = (mudo: boolean) => {
+    if (!frameBox || !id || iframe) return;
+    iframe = document.createElement('iframe');
+    const q = new URLSearchParams({ autoplay: '1', mute: mudo ? '1' : '0', loop: '1', playlist: id, controls: '0', playsinline: '1', rel: '0', modestbranding: '1', iv_load_policy: '3', disablekb: '1', enablejsapi: '1' });
+    iframe.src = `https://www.youtube.com/embed/${id}?${q}`;
+    iframe.title = cel.dataset.titulo || 'Vídeo';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+    iframe.tabIndex = -1;
+    iframe.addEventListener('load', () => {
+      /* Pede ao player que avise o estado; a capa só sai quando o vídeo estiver tocando de fato */
+      const ouvir = () => iframe?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'cel', channel: 'widget' }), '*');
+      ouvir(); setTimeout(ouvir, 600); setTimeout(ouvir, 1500);
+    }, { once: true });
+    frameBox.appendChild(iframe);
+    track('video_interacao', { video_acao: mudo ? 'autoplay' : 'play', ...base });
+  };
+  window.addEventListener('message', (e) => {
+    if (!iframe || e.source !== iframe.contentWindow || !/youtube/.test(e.origin)) return;
+    let d: any; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+    const estado = d?.event === 'onStateChange' ? d.info : d?.info?.playerState;
+    if (estado === 1) cel.classList.add('tocando');
+  });
+  const comando = (func: string) => iframe?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+  const marcar = (on: boolean) => {
+    comSom = on;
+    som?.setAttribute('aria-pressed', String(on));
+    if (somTxt) somTxt.textContent = on ? 'Som ativado' : 'Ativar som';
+  };
+
+  if (mp4) {
+    if (calmo) { mp4.pause(); mp4.removeAttribute('autoplay'); }
+  } else if (calmo) {
+    if (somTxt) somTxt.textContent = 'Assistir vídeo';
+  } else {
+    const iniciar = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(() => montar(true), { timeout: 1200 }) : setTimeout(() => montar(true), 300));
+    if (document.readyState === 'complete') iniciar(); else window.addEventListener('load', iniciar, { once: true });
+  }
+
+  som?.addEventListener('click', () => {
+    if (mp4) {
+      if (mp4.paused) mp4.play();
+      mp4.muted = comSom;
+      marcar(!comSom);
+    } else if (!iframe) {
+      montar(false);
+      marcar(true);
+    } else {
+      comando(comSom ? 'mute' : 'unMute');
+      comando('playVideo');
+      marcar(!comSom);
+    }
+    track('video_interacao', { video_acao: comSom ? 'ativar_som' : 'desativar_som', ...base });
+  });
+}
+
 /* Lista de vídeos da demonstração */
 const demo = document.querySelector<HTMLElement>('[data-demo]');
 if (demo) {
