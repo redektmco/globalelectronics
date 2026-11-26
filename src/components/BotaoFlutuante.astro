@@ -1,0 +1,13 @@
+---
+import Icone from './Icone.astro';
+import { site, linkWhatsApp } from '../lib';
+---
+<a class="flutuante" href={linkWhatsApp(site.whatsappGeral.mensagem)} target="_blank" rel="noopener" data-wa="geral" data-local="flutuante" aria-label="Falar no WhatsApp">
+  <Icone nome="whatsapp" tamanho={30} /><span>Falar no WhatsApp</span>
+</a>
+<style>
+  .flutuante { position: fixed; z-index: 60; right: clamp(14px, 2.5vw, 28px); bottom: clamp(14px, 2.5vw, 28px); display: inline-flex; align-items: center; gap: 10px; height: 60px; padding: 0 22px 0 16px; border-radius: 999px; background: var(--verde); color: #fff; font-weight: 700; font-size: 0.9rem; text-decoration: none; box-shadow: 0 4px 10px rgb(0 0 0 / 0.14), 0 16px 34px -10px rgb(15 110 55 / 0.6); transition: transform 160ms var(--sai), background-color 160ms ease; }
+  .flutuante:hover { background: var(--verde-escuro); color: #fff; transform: translateY(-2px); }
+  .flutuante:active { transform: scale(0.96); }
+  @media (max-width: 760px) { .flutuante { width: 58px; height: 58px; padding: 0; justify-content: center; } .flutuante span { display: none; } }
+</style>

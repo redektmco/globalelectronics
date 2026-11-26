@@ -1,0 +1,29 @@
+---
+import Icone from './Icone.astro';
+import { site } from '../lib';
+---
+<section class="secao faq" id="duvidas" aria-labelledby="faq-titulo">
+  <div class="wrap faq-grid">
+    <h2 class="secao-titulo" id="faq-titulo">Dúvidas frequentes</h2>
+    <div class="faq-lista">
+      {site.faq.map((f) => (
+        <details>
+          <summary>{f.pergunta}<Icone nome="mais" tamanho={20} /></summary>
+          <p>{f.resposta}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .faq { background: var(--gelo); }
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .faq-lista { border-top: 1px solid var(--linha); }
+  .faq details { border-bottom: 1px solid var(--linha); }
+  .faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 16px 0; font-weight: 700; color: var(--tinta); cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary :global(.icone) { flex: none; color: var(--azul); transition: transform 260ms var(--sai); }
+  .faq details[open] summary :global(.icone) { transform: rotate(45deg); }
+  .faq details p { padding: 0 40px 22px 0; color: var(--texto); max-width: 68ch; }
+  @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,355 @@
+{
+  "empresa": {
+    "nome": "Global Electronics",
+    "whatsapp": "551530332498",
+    "whatsappExibicao": "(15) 3033-2498",
+    "cidade": "Sorocaba/SP",
+    "lojaOficial": "https://globalelectronics.com.br/lavagem-ultrassom/cubas-ultrassonicas.html",
+    "garantia": "https://globalelectronics.com.br/garantia",
+    "privacidade": "https://globalelectronics.com.br/politica-de-privacidade",
+    "contato": "https://globalelectronics.com.br/contato",
+    "instagram": "https://www.instagram.com/globalelectronicsbr",
+    "youtube": "https://www.youtube.com/@GlobalElectronics-d4t",
+    "cnpj": ""
+  },
+  "rastreamento": {
+    "gtm": "GTM-MQMCH9QB"
+  },
+  "seo": {
+    "url": "https://lp.globalelectronics.com.br",
+    "titulo": "Cubas Ultrassônicas Cleansonic | Pronta Entrega | Global Electronics",
+    "descricao": "Cubas ultrassônicas digitais com aquecimento, de 0,8 a 30 litros. Pronta entrega de Sorocaba/SP, nota fiscal e atendimento técnico humano pelo WhatsApp."
+  },
+  "hero": {
+    "titulo": "Automatize a limpeza de peças e ganhe mais produtividade na sua operação.",
+    "subtitulo": "Conheça as cubas ultrassônicas da Global Electronics e encontre o modelo ideal para sua operação, com atendimento técnico especializado.",
+    "botao": "Ver opções de cubas",
+    "video": {
+      "youtube": "PuC8pNEZR7k",
+      "mp4": "",
+      "titulo": "Cuba ultrassônica Cleansonic em uso",
+      "legenda": "Veja a cuba em funcionamento",
+      "poster": "/video/capa-hero.jpg"
+    }
+  },
+  "faixaConfianca": [
+    {
+      "icone": "caminhao",
+      "texto": "Envio para todo o Brasil"
+    },
+    {
+      "icone": "nota",
+      "texto": "Nota fiscal em todas as vendas"
+    },
+    {
+      "icone": "cartao",
+      "texto": "Até 12x sem juros no cartão"
+    },
+    {
+      "icone": "headset",
+      "texto": "Atendimento técnico humano"
+    }
+  ],
+  "beneficios": {
+    "titulo": "Mais produtividade. Menos limpeza manual.",
+    "itens": [
+      {
+        "icone": "relogio",
+        "titulo": "Economia de tempo",
+        "texto": "Automatize etapas da limpeza e reduza o esforço manual da equipe."
+      },
+      {
+        "icone": "alvo",
+        "titulo": "Limpeza precisa",
+        "texto": "A tecnologia ultrassônica auxilia na limpeza de regiões de difícil acesso."
+      },
+      {
+        "icone": "grafico",
+        "titulo": "Mais produtividade",
+        "texto": "Otimize o processo de limpeza e libere tempo para outras atividades."
+      },
+      {
+        "icone": "grade",
+        "titulo": "Diferentes aplicações",
+        "texto": "Soluções para oficinas, assistências técnicas, manutenção, laboratórios e outros segmentos profissionais."
+      }
+    ],
+    "segmentos": [
+      "Oficinas mecânicas",
+      "Assistências técnicas",
+      "Manutenção industrial",
+      "Laboratórios",
+      "Odontologia",
+      "Joalherias e óticas"
+    ]
+  },
+  "vitrine": {
+    "titulo": "Encontre a cuba ultrassônica ideal para sua operação.",
+    "subtitulo": "Conheça os modelos disponíveis e escolha a capacidade que melhor atende às suas necessidades.",
+    "botao": "Consultar no WhatsApp",
+    "pixPadraoPercentual": 0,
+    "parcelasPadrao": {
+      "quantidade": 12,
+      "semJuros": true
+    }
+  },
+  "produtos": [
+    {
+      "id": "cuba-0-8l",
+      "pasta": "08",
+      "nome": "Cuba Ultrassônica Digital 0,8 Litro",
+      "capacidade": "0,8 L",
+      "uso": "Óculos, joias, relógios e próteses",
+      "specs": "40 kHz · 60 W",
+      "selo": "Pronta entrega",
+      "precoAntigo": 0,
+      "preco": 649,
+      "pix": 0,
+      "parcelas": null,
+      "avaliacao": {
+        "nota": 0,
+        "quantidade": 0
+      },
+      "mensagem": "Olá! Vim pelo site da Global Electronics e tenho interesse na cuba ultrassônica de 0,8 litro. Gostaria de mais informações sobre o equipamento."
+    },
+    {
+      "id": "cuba-1-3l",
+      "pasta": "13",
+      "nome": "Cuba Ultrassônica Digital 1,3 Litros",
+      "capacidade": "1,3 L",
+      "uso": "Componentes e itens pequenos",
+      "specs": "40 kHz · 60 W · aquece até 80 °C",
+      "selo": "Pronta entrega",
+      "precoAntigo": 0,
+      "preco": 890,
+      "pix": 0,
+      "parcelas": null,
+      "avaliacao": {
+        "nota": 0,
+        "quantidade": 0
+      },
+      "mensagem": "Olá! Vim pelo site da Global Electronics e tenho interesse na cuba ultrassônica de 1,3 litros. Gostaria de mais informações sobre o equipamento."
+    },
+    {
+      "id": "cuba-3-2l",
+      "pasta": "32",
+      "nome": "Cuba Ultrassônica Digital 3,2 Litros",
+      "capacidade": "3,2 L",
+      "uso": "Bancadas, clínicas e laboratórios",
+      "specs": "40 kHz · 120 W · aquece até 80 °C",
+      "selo": "Pronta entrega",
+      "precoAntigo": 0,
+      "preco": 1230,
+      "pix": 0,
+      "parcelas": null,
+      "avaliacao": {
+        "nota": 0,
+        "quantidade": 0
+      },
+      "mensagem": "Olá! Vim pelo site da Global Electronics e tenho interesse na cuba ultrassônica de 3,2 litros. Gostaria de mais informações sobre o equipamento."
+    },
+    {
+      "id": "cuba-6-5l",
+      "pasta": "65",
+      "nome": "Cuba Ultrassônica Digital 6,5 Litros",
+      "capacidade": "6,5 L",
+      "uso": "Peças e componentes médios",
+      "specs": "40 kHz · 180 W · aquece até 80 °C",
+      "selo": "Pronta entrega",
+      "precoAntigo": 0,
+      "preco": 1940,
+      "pix": 0,
+      "parcelas": null,
+      "avaliacao": {
+        "nota": 0,
+        "quantidade": 0
+      },
+      "mensagem": "Olá! Vim pelo site da Global Electronics e gostaria de saber mais sobre a cuba ultrassônica de 6,5 litros. Poderiam me informar as condições comerciais e a disponibilidade?"
+    },
+    {
+      "id": "cuba-10l",
+      "pasta": "10",
+      "nome": "Cuba Ultrassônica Digital 10 Litros",
+      "capacidade": "10 L",
+      "uso": "Oficinas e assistências técnicas",
+      "specs": "40 kHz · 180/360 W · aquece até 80 °C",
+      "selo": "Oferta especial",
+      "precoAntigo": 2790,
+      "preco": 2490,
+      "pix": 0,
+      "parcelas": null,
+      "avaliacao": {
+        "nota": 0,
+        "quantidade": 0
+      },
+      "mensagem": "Olá! Vim pelo site da Global Electronics e tenho interesse na cuba ultrassônica de 10 litros. Gostaria de consultar preço, disponibilidade e frete."
+    },
+    {
+      "id": "cuba-15l",
+      "pasta": "15",
+      "nome": "Cuba Ultrassônica Digital 15 Litros",
+      "capacidade": "15 L",
+      "uso": "Autopeças e manutenção",
+      "specs": "40 kHz · 360 W · aquece até 80 °C",
+      "selo": "Pronta entrega",
+      "precoAntigo": 0,
+      "preco": 2800,
+      "pix": 0,
+      "parcelas": null,
+      "avaliacao": {
+        "nota": 0,
+        "quantidade": 0
+      },
+      "mensagem": "Olá! Vim pelo site da Global Electronics e tenho interesse na cuba ultrassônica de 15 litros. Gostaria de consultar preço, disponibilidade e frete."
+    },
+    {
+      "id": "cuba-22l",
+      "pasta": "22",
+      "nome": "Cuba Ultrassônica Digital 22 Litros",
+      "capacidade": "22 L",
+      "uso": "Peças grandes e lotes",
+      "specs": "40 kHz · 240/480 W · aquece até 80 °C",
+      "selo": "Pronta entrega",
+      "precoAntigo": 0,
+      "preco": 3490,
+      "pix": 0,
+      "parcelas": null,
+      "avaliacao": {
+        "nota": 0,
+        "quantidade": 0
+      },
+      "mensagem": "Olá! Vim pelo site da Global Electronics e gostaria de um orçamento da cuba ultrassônica de 22 litros. Poderiam me ajudar?"
+    },
+    {
+      "id": "cuba-30l",
+      "pasta": "30",
+      "nome": "Cuba Ultrassônica Digital 30 Litros",
+      "capacidade": "30 L",
+      "uso": "Operações em escala e indústria",
+      "specs": "40 kHz · 600 W · aquece até 80 °C",
+      "selo": "Oferta especial",
+      "precoAntigo": 3940,
+      "preco": 3840,
+      "pix": 0,
+      "parcelas": null,
+      "avaliacao": {
+        "nota": 0,
+        "quantidade": 0
+      },
+      "mensagem": "Olá! Vim pelo site da Global Electronics e gostaria de um orçamento da cuba ultrassônica de 30 litros. Poderiam me ajudar?"
+    }
+  ],
+  "demonstracao": {
+    "titulo": "Veja a tecnologia ultrassônica em ação.",
+    "subtitulo": "Vídeos reais de cada capacidade, gravados pela Global Electronics.",
+    "videos": [
+      {
+        "youtube": "R861z6HOIeo",
+        "titulo": "Cuba 6,5 litros",
+        "modelo": "6,5 L"
+      },
+      {
+        "youtube": "XtLunpnjN6Q",
+        "titulo": "Cuba 3,2 litros",
+        "modelo": "3,2 L"
+      },
+      {
+        "youtube": "VFhrVhwrMec",
+        "titulo": "Cuba 15 litros",
+        "modelo": "15 L"
+      },
+      {
+        "youtube": "DRQEmRDIw2E",
+        "titulo": "Cuba 30 litros",
+        "modelo": "30 L"
+      },
+      {
+        "youtube": "PwSl6qnj8RU",
+        "titulo": "Cuba 1,3 litros",
+        "modelo": "1,3 L"
+      }
+    ],
+    "antesDepois": []
+  },
+  "depoimentos": {
+    "titulo": "Quem compra, recomenda.",
+    "mostrar": false,
+    "itens": []
+  },
+  "credibilidade": {
+    "titulo": "Equipamentos profissionais com suporte de quem entende.",
+    "texto": "Há mais de 20 anos a Global Electronics fornece equipamentos técnicos para oficinas, assistências técnicas, laboratórios e indústria. As cubas Cleansonic são a nossa marca própria, com estoque em Sorocaba/SP.",
+    "itens": [
+      {
+        "icone": "medalha",
+        "titulo": "Mais de 20 anos de mercado",
+        "texto": "Experiência em equipamentos técnicos."
+      },
+      {
+        "icone": "headset",
+        "titulo": "Atendimento especializado",
+        "texto": "Fale com quem conhece o equipamento."
+      },
+      {
+        "icone": "chave",
+        "titulo": "Suporte técnico",
+        "texto": "Ajuda com uso, insumos e manutenção."
+      },
+      {
+        "icone": "escudo",
+        "titulo": "Garantia",
+        "texto": "Conforme o equipamento."
+      },
+      {
+        "icone": "nota",
+        "titulo": "Nota fiscal",
+        "texto": "Emitida em todas as vendas."
+      },
+      {
+        "icone": "caixa",
+        "titulo": "Estoque nacional",
+        "texto": "Pronta entrega de Sorocaba/SP."
+      },
+      {
+        "icone": "caminhao",
+        "titulo": "Envio para todo o Brasil",
+        "texto": "Transportadora ou Correios, com seguro."
+      }
+    ]
+  },
+  "ctaFinal": {
+    "titulo": "Não sabe qual cuba ultrassônica escolher?",
+    "subtitulo": "Nossa equipe pode ajudar você a encontrar o equipamento ideal para sua aplicação.",
+    "botao": "Falar com um especialista no WhatsApp",
+    "mensagem": "Olá! Vim pela landing page da Global Electronics e gostaria de ajuda para escolher a cuba ultrassônica ideal para minha necessidade."
+  },
+  "whatsappGeral": {
+    "mensagem": "Olá! Vim pela landing page da Global Electronics e gostaria de ajuda para escolher a cuba ultrassônica ideal para minha necessidade."
+  },
+  "faq": [
+    {
+      "pergunta": "A cuba ultrassônica realmente limpa cavidades difíceis?",
+      "resposta": "Sim. O ultrassom gera milhões de microbolhas que implodem contra a peça (cavitação). Elas alcançam furos, roscas, dutos internos e cantos onde escova ou jato comum não chegam, removendo óleo, graxa e incrustações sem esforço manual."
+    },
+    {
+      "pergunta": "Como escolho a capacidade certa?",
+      "resposta": "A peça precisa ficar totalmente submersa dentro do cesto. Meça a maior peça que você vai limpar e compare com as medidas internas do tanque. Se tiver dúvida, chame no WhatsApp com a foto e o tamanho da peça que a equipe indica o modelo."
+    },
+    {
+      "pergunta": "Os produtos têm pronta entrega?",
+      "resposta": "Sim. Os modelos principais ficam em estoque nacional, em Sorocaba/SP. O pedido é faturado com nota fiscal e despachado rapidamente."
+    },
+    {
+      "pergunta": "O que acontece se a cuba apresentar defeito?",
+      "resposta": "Os equipamentos têm garantia conforme o modelo. A própria equipe técnica da Global Electronics avalia e resolve, sem intermediários de fora do país."
+    },
+    {
+      "pergunta": "Quais são as formas de envio?",
+      "resposta": "Enviamos para todo o Brasil por transportadoras parceiras ou Correios (Sedex/PAC), conforme o tamanho e o peso do equipamento, com seguro e nota fiscal. Também é possível combinar a retirada na sede."
+    },
+    {
+      "pergunta": "Existe desconto para revenda ou compra em volume?",
+      "resposta": "Sim. Indústrias, distribuidores, laboratórios e redes de oficinas têm condições diferenciadas. Chame no WhatsApp e peça uma proposta para o seu CNPJ."
+    }
+  ]
+}

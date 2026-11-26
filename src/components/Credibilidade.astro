@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import { site } from '../lib';
+import linha from '../assets/fotos/linha-cleansonic.webp';
+const { credibilidade, empresa } = site;
+const links = [
+  { href: empresa.garantia, rotulo: 'Política de garantia', icone: 'escudo' },
+  { href: empresa.lojaOficial, rotulo: 'Loja oficial', icone: 'loja' },
+  { href: empresa.instagram, rotulo: 'Instagram', icone: 'instagram' },
+  { href: empresa.youtube, rotulo: 'YouTube', icone: 'youtube' },
+].filter((l) => l.href);
+---
+<section class="secao cred" id="suporte" aria-labelledby="cred-titulo">
+  <div class="wrap cred-grid">
+    <div class="cred-intro">
+      <h2 class="secao-titulo" id="cred-titulo">{credibilidade.titulo}</h2>
+      <p class="secao-sub">{credibilidade.texto}</p>
+      <figure class="cred-foto">
+        <Image src={linha} alt="Linha de cubas ultrassônicas Cleansonic, dos modelos compactos aos de 30 litros" widths={[600, 900, 1200, 1500]} sizes="(max-width: 900px) 92vw, 560px" />
+      </figure>
+      <ul class="cred-links" aria-label="Canais oficiais">
+        {links.map((l) => (
+          <li><a href={l.href} target="_blank" rel="noopener"><Icone nome={l.icone} tamanho={18} />{l.rotulo}</a></li>
+        ))}
+      </ul>
+      <p class="cred-local"><Icone nome="mapa" tamanho={18} />{empresa.nome} · {empresa.cidade}{empresa.cnpj && ` · CNPJ ${empresa.cnpj}`}</p>
+    </div>
+    <ul class="cred-lista">
+      {credibilidade.itens.map((c) => (
+        <li>
+          <span class="cred-icone"><Icone nome={c.icone} tamanho={22} /></span>
+          <div><h3>{c.titulo}</h3><p>{c.texto}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .cred-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .cred-foto { margin: 32px 0 0; }
+  .cred-foto img { width: 100%; }
+  .cred-links { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cred-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--linha); font-size: 0.85rem; font-weight: 600; color: var(--tinta); text-decoration: none; transition: border-color 160ms ease, background-color 160ms ease; }
+  .cred-links a:hover { border-color: var(--azul); background: #f3f8fe; color: var(--azul-escuro); }
+  .cred-links :global(.icone) { color: var(--azul); }
+  .cred-local { margin-top: 16px; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--suave); }
+  .cred-lista { list-style: none; margin: 0; padding: 0; }
+  .cred-lista li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--linha); }
+  .cred-lista li:first-child { padding-top: 0; }
+  .cred-icone { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--azul); color: #fff; }
+  .cred-lista h3 { font-size: 1.02rem; letter-spacing: -0.01em; }
+  .cred-lista p { margin-top: 2px; font-size: 0.9rem; color: var(--suave); }
+  @media (max-width: 900px) { .cred-grid { grid-template-columns: 1fr; } }
+</style>

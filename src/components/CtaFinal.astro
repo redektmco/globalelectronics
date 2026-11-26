@@ -1,0 +1,30 @@
+---
+import Icone from './Icone.astro';
+import { site, linkWhatsApp } from '../lib';
+const { ctaFinal, empresa } = site;
+---
+<section class="cta" aria-labelledby="cta-titulo">
+  <div class="cta-ondas" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="wrap cta-in">
+    <h2 id="cta-titulo">{ctaFinal.titulo}</h2>
+    <p>{ctaFinal.subtitulo}</p>
+    <a class="btn btn-whats cta-btn" href={linkWhatsApp(ctaFinal.mensagem)} target="_blank" rel="noopener" data-wa="geral" data-local="cta_final">
+      <Icone nome="whatsapp" tamanho={24} />{ctaFinal.botao}
+    </a>
+    <p class="cta-tel">WhatsApp comercial {empresa.whatsappExibicao}</p>
+  </div>
+</section>
+<style>
+  .cta { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(120% 120% at 50% 100%, #1269cf 0%, var(--azul) 45%, var(--azul-escuro) 100%); color: #fff; text-align: center; padding-block: clamp(72px, 10vw, 120px); }
+  .cta-in { display: flex; flex-direction: column; align-items: center; }
+  .cta h2 { color: #fff; font-size: clamp(1.8rem, 1.1rem + 2.6vw, 3rem); letter-spacing: -0.03em; max-width: 20ch; }
+  .cta-in > p:not(.cta-tel) { margin-top: 16px; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.18rem); color: #eef5fe; max-width: 50ch; }
+  .cta-btn { margin-top: 32px; min-height: 60px; padding: 16px 32px; font-size: 1rem; box-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.45); }
+  .cta-tel { margin-top: 18px; font-size: 0.9rem; color: #e3eefc; font-variant-numeric: tabular-nums; }
+  .cta-ondas { position: absolute; z-index: -1; left: 50%; top: 50%; }
+  .cta-ondas span { position: absolute; width: 1200px; height: 1200px; margin: -600px 0 0 -600px; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / 0.12); }
+  .cta-ondas span:nth-child(1) { transform: scale(0.42); }
+  .cta-ondas span:nth-child(2) { transform: scale(0.64); }
+  .cta-ondas span:nth-child(3) { transform: scale(0.88); }
+  @media (max-width: 520px) { .cta-btn { width: 100%; font-size: 0.88rem; padding-inline: 18px; } }
+</style>

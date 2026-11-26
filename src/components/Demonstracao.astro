@@ -1,0 +1,86 @@
+---
+import Video from './Video.astro';
+import Icone from './Icone.astro';
+import { site, linkWhatsApp } from '../lib';
+const { demonstracao, produtos } = site;
+const videos = demonstracao.videos;
+const produtoDe = (modelo: string) => produtos.find((p) => p.capacidade === modelo);
+const primeiro = videos[0];
+const p0 = produtoDe(primeiro.modelo);
+---
+<section class="secao demo" id="demonstracao" aria-labelledby="demo-titulo">
+  <div class="wrap">
+    <h2 class="secao-titulo" id="demo-titulo">{demonstracao.titulo}</h2>
+    <p class="secao-sub">{demonstracao.subtitulo}</p>
+    <div class="demo-grid" data-demo>
+      <div class="demo-palco">
+        <div class="demo-tela">
+          <Video youtube={primeiro.youtube} titulo={primeiro.titulo} local="demonstracao" />
+        </div>
+        <div class="demo-acao">
+          <p><span data-demo-nome>{primeiro.titulo}</span></p>
+          {p0 && (
+            <a class="btn btn-whats" href={linkWhatsApp(p0.mensagem)} target="_blank" rel="noopener" data-demo-wa
+              data-wa="produto" data-local="demonstracao" data-modelo={p0.capacidade} data-modelo-id={p0.id} data-valor={p0.preco}>
+              <Icone nome="whatsapp" tamanho={20} />Consultar este modelo
+            </a>
+          )}
+        </div>
+      </div>
+      <ol class="demo-lista" aria-label="Escolha o vídeo">
+        {videos.map((v, i) => {
+          const p = produtoDe(v.modelo);
+          return (
+            <li>
+              <button type="button" class="demo-item" aria-current={i === 0 ? 'true' : undefined}
+                data-demo-item data-youtube={v.youtube} data-titulo={v.titulo}
+                data-wa-href={p ? linkWhatsApp(p.mensagem) : ''} data-modelo={p?.capacidade ?? ''} data-modelo-id={p?.id ?? ''} data-valor={p?.preco ?? ''}>
+                <img src={`https://i.ytimg.com/vi/${v.youtube}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" decoding="async" />
+                <span class="demo-item-txt"><strong>{v.titulo}</strong><span>Cleansonic {v.modelo}</span></span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+    {demonstracao.antesDepois.length > 0 && (
+      <div class="antes-depois">
+        {(demonstracao.antesDepois as { antes: string; depois: string; legenda: string }[]).map((a) => (
+          <figure>
+            <div class="ad-par"><img src={a.antes} alt={`Antes: ${a.legenda}`} loading="lazy" /><img src={a.depois} alt={`Depois: ${a.legenda}`} loading="lazy" /></div>
+            <figcaption>{a.legenda}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+<style>
+  .demo { background: var(--azul-noite); color: #c9d8ec; }
+  .demo .secao-titulo { color: #fff; }
+  .demo .secao-sub { color: #a9bfdc; }
+  .demo-grid { margin-top: clamp(28px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .demo-tela { border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.7); }
+  .demo-acao { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .demo-acao p { color: #fff; font-weight: 700; font-size: 1.05rem; }
+  .demo-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .demo-item { width: 100%; display: grid; grid-template-columns: 132px 1fr; gap: 14px; align-items: center; padding: 8px; border: 1px solid rgb(255 255 255 / 0.08); border-radius: 12px; background: rgb(255 255 255 / 0.03); color: inherit; text-align: left; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; }
+  .demo-item:hover { background: rgb(255 255 255 / 0.07); }
+  .demo-item[aria-current='true'] { background: rgb(26 127 230 / 0.2); border-color: rgb(91 163 240 / 0.7); }
+  .demo-item img { width: 132px; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 8px; }
+  .demo-item-txt { display: flex; flex-direction: column; gap: 2px; font-size: 0.8rem; color: #a9bfdc; }
+  .demo-item-txt strong { color: #fff; font-size: 0.95rem; }
+  .antes-depois { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .antes-depois figure { margin: 0; }
+  .ad-par { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: 12px; overflow: hidden; }
+  .ad-par img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .antes-depois figcaption { margin-top: 8px; color: #fff; font-weight: 600; font-size: 0.9rem; }
+  @media (max-width: 900px) {
+    .demo-grid { grid-template-columns: 1fr; }
+    .demo-lista { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+    .demo-lista li { flex: 0 0 62%; scroll-snap-align: start; }
+    .demo-item { grid-template-columns: 1fr; gap: 8px; }
+    .demo-item img { width: 100%; }
+    .demo-acao .btn { width: 100%; }
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import { site } from '../lib';
+const { seo, rastreamento } = site;
+const gtm = rastreamento.gtm;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.titulo}</title>
+    <meta name="description" content={seo.descricao} />
+    <link rel="canonical" href={seo.url + '/'} />
+    <meta name="theme-color" content="#0b63c7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={seo.titulo} />
+    <meta property="og:description" content={seo.descricao} />
+    <meta property="og:url" content={seo.url + '/'} />
+    <meta property="og:image" content={seo.url + '/og.jpg'} />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    {gtm && (
+      <script is:inline define:vars={{ gtm }}>
+        window.dataLayer = window.dataLayer || [];
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);
+      </script>
+    )}
+  </head>
+  <body>
+    {gtm && (
+      <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="GTM"></iframe></noscript>
+    )}
+    <slot />
+  </body>
+</html>

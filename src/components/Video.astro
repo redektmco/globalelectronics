@@ -1,0 +1,31 @@
+---
+import Icone from './Icone.astro';
+interface Props { youtube?: string; mp4?: string; titulo: string; legenda?: string; local: string; poster?: string; class?: string; prioridade?: boolean }
+const { youtube = '', mp4 = '', titulo, legenda = '', local, poster, class: cls = '', prioridade = false } = Astro.props;
+const thumb = poster || (youtube ? `https://i.ytimg.com/vi/${youtube}/maxresdefault.jpg` : '');
+---
+<div class={`video ${cls}`} data-video data-local={local} data-titulo={titulo} data-youtube={youtube}>
+  {mp4 ? (
+    <video controls playsinline preload="none" poster={thumb || undefined} src={mp4} title={titulo} data-video-mp4></video>
+  ) : (
+    <button type="button" class="video-capa" data-video-play aria-label={`Assistir: ${titulo}`}>
+      {thumb && <img src={thumb} alt="" width="1280" height="720" loading={prioridade ? 'eager' : 'lazy'} fetchpriority={prioridade ? 'high' : 'auto'} decoding="async" data-video-thumb />}
+      <span class="video-play"><Icone nome="play" tamanho={30} /></span>
+      {legenda && <span class="video-legenda">{legenda}</span>}
+    </button>
+  )}
+</div>
+<style>
+  .video { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #0b1726; overflow: hidden; }
+  .video :global(iframe), .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-capa { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #0b1726; display: grid; place-items: center; }
+  .video-capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #f1f5fa; transition: transform 700ms var(--sai), filter 300ms ease; }
+  .video-capa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(5 20 40 / 0) 55%, rgb(5 20 40 / 0.55)); }
+  .video-play { position: relative; z-index: 1; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; background: var(--azul); color: #fff; box-shadow: 0 0 0 8px rgb(11 99 199 / 0.18), 0 10px 30px -6px rgb(0 0 0 / 0.45); transition: transform 220ms var(--sai); }
+  .video-play :global(svg) { margin-left: 4px; }
+  .video-capa:hover .video-play { transform: scale(1.07); }
+  .video-capa:hover img { transform: scale(1.025); }
+  .video-capa:active .video-play { transform: scale(0.95); transition-duration: 90ms; }
+  .video-legenda { position: absolute; z-index: 1; left: 20px; bottom: 16px; color: #fff; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em; text-align: left; }
+  @media (max-width: 600px) { .video-play { width: 60px; height: 60px; } .video-legenda { left: 14px; bottom: 10px; font-size: 0.8rem; } }
+</style>

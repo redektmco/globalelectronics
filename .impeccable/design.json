@@ -1,0 +1,137 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-11-26T16:45:19.959761Z",
+ "title": "Design System: LP Global Electronics – Cubas Ultrassônicas",
+ "extensions": {
+  "colorMeta": {
+   "azul-global": {
+    "role": "primary",
+    "displayName": "Azul Global"
+   },
+   "verde-whatsapp": {
+    "role": "secondary",
+    "displayName": "Verde WhatsApp"
+   },
+   "azul-noite": {
+    "role": "neutral",
+    "displayName": "Azul Noite"
+   },
+   "gelo": {
+    "role": "neutral",
+    "displayName": "Gelo"
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Título do hero."
+   },
+   "price": {
+    "displayName": "Preço",
+    "purpose": "Preço atual nos cards, números tabulares."
+   }
+  },
+  "shadows": [
+   {
+    "name": "sombra-1",
+    "value": "0 1px 2px rgb(12 26 43 / 0.06), 0 2px 8px rgb(12 26 43 / 0.05)",
+    "purpose": "Card em repouso."
+   },
+   {
+    "name": "sombra-2",
+    "value": "0 2px 4px rgb(12 26 43 / 0.06), 0 14px 36px -10px rgb(12 26 43 / 0.22)",
+    "purpose": "Card no hover, fotos sobrepostas."
+   },
+   {
+    "name": "sombra-video",
+    "value": "0 4px 10px rgb(0 0 0 / 0.14), 0 36px 80px -24px rgb(0 8 20 / 0.5)",
+    "purpose": "Moldura do vídeo do hero."
+   }
+  ],
+  "motion": [
+   {
+    "name": "sai",
+    "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "purpose": "Saída exponencial para pressão, galeria e ícones."
+   },
+   {
+    "name": "onda",
+    "value": "7.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite",
+    "purpose": "Ondas ultrassônicas do hero; estáticas com prefers-reduced-motion."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "celular",
+    "value": "640px"
+   },
+   {
+    "name": "tablet",
+    "value": "820px"
+   },
+   {
+    "name": "nav",
+    "value": "1020px"
+   },
+   {
+    "name": "desktop",
+    "value": "1100px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Botão WhatsApp",
+   "kind": "button",
+   "refersTo": "button-whatsapp",
+   "description": "Todo contato via WhatsApp.",
+   "html": "<a class=\"ds-wa\">CONSULTAR NO WHATSAPP</a>",
+   "css": ".ds-wa{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border-radius:999px;background:#12823f;color:#fff;font:700 .95rem/1.2 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase}.ds-wa:hover{background:#0d6b33}"
+  },
+  {
+   "name": "Botão primário",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "Único botão do hero, branco sobre azul.",
+   "html": "<a class=\"ds-pri\">VER OPÇÕES DE CUBAS</a>",
+   "css": ".ds-pri{display:inline-flex;min-height:52px;padding:14px 26px;border-radius:999px;background:#fff;color:#074a9a;font:700 .95rem/1.2 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 6px 18px -6px rgb(0 0 0/.35)}"
+  },
+  {
+   "name": "Selo",
+   "kind": "chip",
+   "refersTo": "chip-filtro-ativo",
+   "description": "Selo comercial do card.",
+   "html": "<span class=\"ds-selo\">PRONTA ENTREGA</span>",
+   "css": ".ds-selo{font:700 .7rem/1.2 Montserrat,sans-serif;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:#e3f5ea;color:#0b5f2d}"
+  }
+ ],
+ "narrative": {
+  "northStar": "Vitrine Global de inox",
+  "overview": "Loja de uma página na identidade Global: azul nos extremos, branco e gelo no miolo comercial, inox das cubas como protagonista.",
+  "keyCharacteristics": [
+   "Moldura de inox no vídeo",
+   "Ondas ultrassônicas",
+   "Cards de e-commerce com WhatsApp por modelo"
+  ],
+  "rules": [
+   {
+    "name": "Verde só fala WhatsApp",
+    "body": "Verde é exclusivo dos botões de contato.",
+    "section": "colors"
+   },
+   {
+    "name": "Só dado real",
+    "body": "PIX, estrelas, depoimentos e preço riscado aparecem apenas com dado confirmado.",
+    "section": "colors"
+   }
+  ],
+  "dos": [
+   "Produto e preço antes da promessa",
+   "Esconder o que não tem dado real"
+  ],
+  "donts": [
+   "Preço riscado sem desconto real",
+   "Trocar a paleta azul Global"
+  ]
+ }
+}

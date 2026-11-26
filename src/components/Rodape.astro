@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../lib';
+const { empresa } = site;
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <div class="rodape-marca">
+      <Logo class="rodape-logo" />
+      <p>Cubas ultrassônicas Cleansonic, uma marca da Global Electronics. {empresa.cidade}.</p>
+    </div>
+    <nav class="rodape-links" aria-label="Links institucionais">
+      <a href={empresa.lojaOficial} target="_blank" rel="noopener">Loja oficial</a>
+      <a href={empresa.garantia} target="_blank" rel="noopener">Garantia</a>
+      <a href={empresa.privacidade} target="_blank" rel="noopener">Política de privacidade</a>
+      <a href={empresa.contato} target="_blank" rel="noopener">Contato</a>
+    </nav>
+  </div>
+  <div class="wrap rodape-base">
+    <p>© {ano} Global Electronics. Todos os direitos reservados.{empresa.cnpj && ` CNPJ ${empresa.cnpj}.`}</p>
+    <p>Desenvolvido por Oliveira&amp;Co</p>
+  </div>
+</footer>
+<style>
+  .rodape { background: var(--azul-noite); color: #a9bfdc; padding-top: 56px; padding-bottom: 96px; font-size: 0.875rem; }
+  .rodape-in { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .rodape-marca { max-width: 360px; }
+  .rodape :global(.rodape-logo) { width: 150px; color: #fff; }
+  .rodape-marca p { margin-top: 14px; line-height: 1.55; }
+  .rodape-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .rodape-links a { color: #dbe7f6; text-decoration: none; padding-block: 10px; }
+  .rodape-links a:hover { color: #fff; text-decoration: underline; }
+  .rodape-base { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.1); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: #8ea6c6; }
+</style>

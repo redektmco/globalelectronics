@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Beneficios from '../components/Beneficios.astro';
+import Vitrine from '../components/Vitrine.astro';
+import Demonstracao from '../components/Demonstracao.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import Credibilidade from '../components/Credibilidade.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Faq from '../components/Faq.astro';
+import Rodape from '../components/Rodape.astro';
+import BotaoFlutuante from '../components/BotaoFlutuante.astro';
+---
+<Base>
+  <Header />
+  <main>
+    <Hero />
+    <Beneficios />
+    <Vitrine />
+    <Demonstracao />
+    <Depoimentos />
+    <Credibilidade />
+    <CtaFinal />
+    <Faq />
+  </main>
+  <Rodape />
+  <BotaoFlutuante />
+</Base>
+<script>
+  import '../scripts/main.ts';
+</script>

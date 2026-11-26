@@ -1,0 +1,77 @@
+---
+import Video from './Video.astro';
+import Icone from './Icone.astro';
+import { site } from '../lib';
+const { hero, faixaConfianca } = site;
+---
+<section class="hero" id="inicio">
+  <div class="hero-azul">
+    <div class="hero-ondas" aria-hidden="true"><div><span></span><span></span><span></span><span></span></div></div>
+    <div class="wrap hero-in">
+      <h1 class="hero-titulo">{hero.titulo}</h1>
+      <p class="hero-sub">{hero.subtitulo}</p>
+      <a class="btn btn-primario hero-cta" href="#modelos" data-track="ver_opcoes">
+        {hero.botao}<Icone nome="seta-baixo" tamanho={20} />
+      </a>
+      <div class="hero-moldura">
+        <Video youtube={hero.video.youtube} mp4={hero.video.mp4} titulo={hero.video.titulo} legenda={hero.video.legenda} poster={hero.video.poster} local="hero" prioridade />
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero-base">
+    <ul class="faixa" aria-label="Condições de compra">
+      {faixaConfianca.map((f) => (
+        <li><Icone nome={f.icone} tamanho={22} /><span>{f.texto}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .hero {
+    --largura-video: min(100vw - 2 * var(--gutter), 820px, max(560px, (100vh - 466px) * 1.7778));
+    --largura-video: min(100vw - 2 * var(--gutter), 820px, max(560px, (100svh - 466px) * 1.7778));
+    --meio-video: calc((var(--largura-video) * 0.5625 + 14px) / 2);
+    text-align: center;
+  }
+  .hero-azul {
+    position: relative; isolation: isolate; color: #fff;
+    background: radial-gradient(130% 90% at 50% 0%, #1269cf 0%, var(--azul) 45%, var(--azul-escuro) 100%);
+    padding-top: clamp(36px, 4vw, 52px);
+  }
+  .hero-in { display: flex; flex-direction: column; align-items: center; }
+  .hero-titulo { color: #fff; font-size: clamp(1.85rem, 0.95rem + 2.4vw, 2.85rem); line-height: 1.08; letter-spacing: -0.03em; max-width: 24ch; font-weight: 780; }
+  .hero-sub { margin-top: 14px; font-size: clamp(1rem, 0.94rem + 0.3vw, 1.18rem); line-height: 1.55; color: #eef5fe; max-width: 58ch; }
+  .hero-cta { margin-top: 24px; }
+  .hero-moldura {
+    position: relative; z-index: 1;
+    margin-top: clamp(28px, 3vw, 36px); margin-bottom: calc(var(--meio-video) * -1);
+    width: var(--largura-video); padding: 8px; border-radius: 22px;
+    background:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.22) 0 1px, rgb(0 0 0 / 0) 1px 3px, rgb(60 75 92 / 0.08) 3px 4px),
+      linear-gradient(100deg, #9aa6b4 0%, #eef2f6 14%, #b8c2cd 30%, #f8fafc 47%, #a7b2bf 63%, #e6ebf0 80%, #8e9aa8 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(40 52 66 / 0.35), 0 0 0 1px rgb(40 52 66 / 0.25), var(--sombra-video);
+  }
+  .hero-moldura :global(.video) { border-radius: 15px; box-shadow: 0 0 0 1px rgb(30 40 52 / 0.35); }
+  .hero-base { padding-top: calc(var(--meio-video) + clamp(28px, 4vw, 44px)); }
+
+  .hero-ondas { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .hero-ondas > div { position: absolute; left: 50%; top: 100%; }
+  .hero-ondas span { position: absolute; left: 0; top: 0; width: 1500px; height: 1500px; margin: -750px 0 0 -750px; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / 0.24); transform: scale(0.3); opacity: 0; animation: onda 7.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; }
+  .hero-ondas span:nth-child(2) { animation-delay: 1.8s; }
+  .hero-ondas span:nth-child(3) { animation-delay: 3.6s; }
+  .hero-ondas span:nth-child(4) { animation-delay: 5.4s; }
+  @keyframes onda { 0% { transform: scale(0.3); opacity: 0; } 18% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-ondas span { animation: none; opacity: 0.55; }
+    .hero-ondas span:nth-child(1) { transform: scale(0.42); }
+    .hero-ondas span:nth-child(2) { transform: scale(0.58); }
+    .hero-ondas span:nth-child(3) { transform: scale(0.76); }
+    .hero-ondas span:nth-child(4) { transform: scale(0.95); }
+  }
+
+  .faixa { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: 12px 40px; color: var(--texto); }
+  .faixa li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; text-align: left; line-height: 1.35; }
+  .faixa :global(.icone) { color: var(--azul); flex: none; }
+  @media (max-width: 900px) { .faixa { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; max-width: 560px; } }
+  @media (max-width: 420px) { .faixa { gap: 14px 14px; } .faixa li { font-size: 0.8rem; gap: 8px; } .faixa :global(.icone) { width: 20px; height: 20px; } }
+</style>

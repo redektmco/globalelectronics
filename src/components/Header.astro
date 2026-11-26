@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import { site, linkWhatsApp } from '../lib';
+const wa = linkWhatsApp(site.whatsappGeral.mensagem);
+---
+<header class="topo">
+  <div class="wrap topo-in">
+    <a href="#inicio" class="topo-logo" aria-label="Global Electronics, voltar ao início"><Logo /></a>
+    <nav class="topo-nav" aria-label="Seções da página">
+      <a href="#modelos">Modelos e preços</a>
+      <a href="#demonstracao">Em ação</a>
+      <a href="#suporte">Garantia e suporte</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="topo-wa" href={wa} target="_blank" rel="noopener" data-wa="geral" data-local="cabecalho">
+      <Icone nome="whatsapp" tamanho={20} />
+      <span class="topo-wa-longo">Falar com especialista</span><span class="topo-wa-curto">WhatsApp</span>
+    </a>
+  </div>
+</header>
+<style>
+  .topo { position: sticky; top: 0; z-index: 50; background: rgb(11 99 199 / 0.94); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); color: #fff; }
+  @media (prefers-reduced-transparency: reduce) { .topo { background: var(--azul); backdrop-filter: none; } }
+  .topo-in { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+  .topo-logo { color: #fff; width: 148px; flex: none; display: block; padding-block: 8px; }
+  .topo-nav { display: flex; gap: 4px; margin-left: auto; }
+  .topo-nav a { color: #e3eefc; text-decoration: none; font-size: 0.875rem; font-weight: 600; padding: 10px 12px; border-radius: 8px; transition: background-color 160ms ease, color 160ms ease; }
+  .topo-nav a:hover { color: #fff; background: rgb(255 255 255 / 0.12); }
+  .topo-wa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px 8px 14px; border-radius: 999px; background: #fff; color: var(--verde); font-weight: 700; font-size: 0.875rem; text-decoration: none; white-space: nowrap; transition: transform 120ms var(--sai), box-shadow 160ms ease; }
+  .topo-wa span { color: var(--tinta); }
+  .topo-wa:hover { box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.4); color: var(--verde); }
+  .topo-wa:active { transform: scale(0.97); }
+  .topo-wa-curto { display: none; }
+  @media (max-width: 1020px) { .topo-nav { display: none; } .topo-wa { margin-left: auto; } }
+  @media (max-width: 520px) { .topo-logo { width: 124px; } .topo-wa-longo { display: none; } .topo-wa-curto { display: inline; } .topo-wa { padding: 8px 14px 8px 12px; } }
+</style>

@@ -1,0 +1,10 @@
+---
+import logo from '../assets/logo-global.svg?raw';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<span class={`logo ${cls}`} set:html={logo} />
+<style>
+  .logo { display: inline-flex; color: currentColor; }
+  .logo :global(svg) { width: 100%; height: auto; }
+</style>
