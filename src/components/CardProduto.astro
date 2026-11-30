@@ -29,7 +29,7 @@ const idTitulo = `${p.id}-nome`;
     <div class="galeria-trilho" data-trilho tabindex="0" aria-label={`Fotos: ${p.nome}`}>
       {fotos.map((f, i) => (
         <div class="galeria-item" aria-label={`Foto ${i + 1} de ${fotos.length}`}>
-          <Image src={f} alt={i === 0 ? p.nome : `${p.nome}, foto ${i + 1}`} widths={[320, 480, 720]} sizes="(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 280px" loading={indice < 4 && i === 0 ? 'eager' : 'lazy'} />
+          <Image src={f} alt={i === 0 ? p.nome : `${p.nome}, foto ${i + 1}`} widths={[320, 480, 720]} sizes="(max-width: 600px) 46vw, (max-width: 1100px) 30vw, 280px" loading={indice < 4 && i === 0 ? 'eager' : 'lazy'} />
         </div>
       ))}
     </div>
@@ -58,8 +58,9 @@ const idTitulo = `${p.id}-nome`;
       {parcelas && <p class="preco-parc">em até {parcelas.quantidade}x de {moeda(parcelas.valor)}{parcelas.semJuros ? ' sem juros' : ''}</p>}
     </div>
     <a class="btn btn-whats card-btn" href={linkWhatsApp(p.mensagem)} target="_blank" rel="noopener"
-      data-wa="produto" data-local="vitrine" data-modelo={p.capacidade} data-modelo-id={p.id} data-valor={p.preco}>
-      <Icone nome="whatsapp" tamanho={20} /><span>{site.vitrine.botao}</span>
+      data-wa="produto" data-local="vitrine" data-modelo={p.capacidade} data-modelo-id={p.id} data-valor={p.preco}
+      aria-label={`${site.vitrine.botao}: ${p.nome}`}>
+      <Icone nome="whatsapp" tamanho={20} /><span class="card-btn-longo">{site.vitrine.botao}</span><span class="card-btn-curto">Consultar</span>
     </a>
   </div>
 </article>
@@ -111,11 +112,33 @@ const idTitulo = `${p.id}-nome`;
   .preco-pix { margin-top: 2px; font-size: 0.85rem; color: #0b5f2d; }
   .preco-parc { margin-top: 2px; font-size: 0.82rem; color: var(--texto); }
   .card-btn { margin-top: 16px; width: 100%; font-size: 0.76rem; letter-spacing: 0.02em; gap: 8px; padding-inline: 12px; white-space: nowrap; }
-  @media (max-width: 600px) {
-    .galeria-trilho { overflow-x: hidden; scroll-snap-type: none; }
-    .galeria-seta { display: grid; opacity: 0.92; width: 40px; height: 48px; margin-top: -24px; }
-  }
+  .card-btn-curto { display: none; }
   @media (max-width: 820px) and (min-width: 601px) {
     .card-btn { font-size: 0.7rem; }
+  }
+  /* Celular: duas colunas, card compacto. O "% Off" desce para a linha do preço. */
+  @media (max-width: 600px) {
+    .card-topo { inset: 8px 8px auto 8px; }
+    .selo { font-size: 0.6rem; padding: 4px 7px; letter-spacing: 0.03em; }
+    .off { display: none; }
+    .off-linha { display: inline; font-size: 0.78rem; }
+    .galeria { margin: 5px 5px 0; border-radius: 8px; }
+    .galeria-item { padding: 14% 8% 8%; }
+    .galeria-pontos { bottom: 6px; gap: 4px; }
+    .galeria-pontos span { width: 5px; height: 5px; }
+    .galeria-pontos span.ativo { width: 12px; }
+    .card-corpo { padding: 10px 11px 12px; }
+    .card-nome { font-size: 0.78rem; line-height: 1.28; }
+    .card-uso { font-size: 0.74rem; line-height: 1.35; }
+    .card-specs { display: none; }
+    .preco { padding-top: 10px; }
+    .preco-antigo { font-size: 0.76rem; gap: 6px; flex-wrap: wrap; }
+    .preco-atual { font-size: 1.2rem; }
+    .preco-atual small { font-size: 0.72rem; }
+    .preco-pix, .preco-parc { font-size: 0.72rem; line-height: 1.4; }
+    .card-btn { margin-top: 12px; min-height: 44px; padding: 10px 8px; font-size: 0.74rem; gap: 6px; }
+    .card-btn :global(.icone) { width: 18px; height: 18px; }
+    .card-btn-longo { display: none; }
+    .card-btn-curto { display: inline; }
   }
 </style>

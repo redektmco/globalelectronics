@@ -131,7 +131,7 @@ Montserrat variável (fonte da LP anterior), auto-hospedada. Hierarquia por peso
 
 ## Layout
 
-Largura máxima 1200 px com gutter fluido. Seções com 64–112 px de respiro. Vitrine em 4 colunas, 3 abaixo de 1100 px e 2 no celular (padrão de loja). Hero em duas colunas no desktop: título, subtítulo e um botão à esquerda; iPhone com vídeo vertical em autoplay mudo à direita, inteiro dentro de 1440×900 e avançando sobre o branco. No celular, empilhado e centralizado.
+Largura máxima 1200 px com gutter fluido. Seções com 64–112 px de respiro. Vitrine em 4 colunas, 3 abaixo de 1100 px e 2 no celular (padrão de loja, sem carrossel lateral: nada sai da tela). No celular o botão do card vira "Consultar" com o ícone do WhatsApp e a linha técnica some. Hero em duas colunas no desktop: título, subtítulo e um botão à esquerda; iPhone com vídeo vertical em autoplay mudo à direita, inteiro dentro de 1440×900 e avançando sobre o branco. No celular, empilhado e centralizado.
 
 ## Elevation & Depth
 
@@ -148,6 +148,9 @@ Primário branco sobre azul (só no hero). WhatsApp verde em todos os contatos. 
 
 ### Card de produto
 Selo à esquerda, "% Off" em itálico à direita (desce para a linha do preço no celular). Galeria quadrada com rolagem por swipe, setas brancas nas bordas (aparecem no hover) e pontos. Nome, uso, estrelas só com nota real, linha técnica, De (riscado, só com desconto real) / Por, PIX, parcelas, botão "Consultar no WhatsApp".
+
+### Selo Cleansonic (hero)
+Acima do título do hero: "**Clean**sonic" em texto (Clean peso 760, sonic peso 400, como a marca impressa nas cubas), filete branco e "por Global Electronics". Sem símbolo desenhado enquanto não houver logo oficial. A marca também aparece no subtítulo do hero, no título da vitrine e no nome de cada modelo.
 
 ### Navigation
 Barra azul translúcida fixa com âncoras (desktop) e botão branco "Falar com especialista".
