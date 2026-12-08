@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Icone from './Icone.astro';
 import { site } from '../lib';
 import principal from '../assets/produtos/30/2.webp';
-import motor from '../assets/fotos/oficina-motor.webp';
+import bike from '../assets/fotos/bike-catraca.webp';
 import peca from '../assets/fotos/oficina-peca.webp';
 const { beneficios } = site;
 ---
@@ -14,7 +14,7 @@ const { beneficios } = site;
         <Image src={principal} alt="Cuba ultrassônica Cleansonic de 30 litros com o cesto de inox levantado" widths={[480, 720, 960]} sizes="(max-width: 900px) 92vw, 560px" class="ben-produto" />
       </div>
       <div class="ben-usos">
-        <figure class="ben-uso"><Image src={motor} alt="Cabeçote de motor em bancada de oficina" widths={[280]} sizes="(max-width: 520px) 45vw, 270px" /><figcaption>Peças de motor</figcaption></figure>
+        <figure class="ben-uso ben-uso-peca"><Image src={bike} alt="Catraca de bicicleta com engrenagens" widths={[400, 550]} sizes="(max-width: 520px) 45vw, 270px" /><figcaption>Peças de bicicleta</figcaption></figure>
         <figure class="ben-uso"><Image src={peca} alt="Mecânico segurando carburador para limpeza" widths={[410]} sizes="(max-width: 520px) 45vw, 270px" /><figcaption>Carburadores e bicos</figcaption></figure>
       </div>
     </div>
@@ -44,6 +44,7 @@ const { beneficios } = site;
   .ben-usos { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .ben-uso { position: relative; margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 2; }
   .ben-uso img { width: 100%; height: 100%; object-fit: cover; }
+  .ben-uso-peca img { object-position: 50% 48%; transform: scale(1.12); }
   .ben-uso figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; font-size: 0.8rem; font-weight: 700; color: #fff; background: linear-gradient(transparent, rgb(5 20 40 / 0.7)); }
   .ben-lista { list-style: none; margin: clamp(28px, 4vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
   .ben-lista li { border-top: 2px solid var(--azul); padding-top: 18px; display: grid; grid-template-columns: 26px 1fr; column-gap: 12px; align-items: start; align-content: start; }
