@@ -9,6 +9,7 @@ const { hero, faixaConfianca } = site;
     <div class="hero-ondas" aria-hidden="true"><div><span></span><span></span><span></span><span></span></div></div>
     <div class="wrap hero-in">
       <div class="hero-texto">
+        <p class="hero-marca"><span class="hero-marca-nome"><b>Clean</b>sonic</span><span class="hero-marca-por">por Global Electronics</span></p>
         <h1 class="hero-titulo">{hero.titulo}</h1>
         <p class="hero-sub">{hero.subtitulo}</p>
         <a class="btn btn-primario hero-cta" href="#modelos" data-track="ver_opcoes">
@@ -37,6 +38,10 @@ const { hero, faixaConfianca } = site;
   }
   .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(32px, 6vw, 96px); }
   .hero-texto { padding-bottom: calc(var(--sobra) + 24px); }
+  .hero-marca { display: inline-flex; align-items: center; gap: 14px; margin-bottom: clamp(18px, 2vw, 24px); color: #fff; line-height: 1; }
+  .hero-marca-nome { font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.7rem); font-weight: 400; letter-spacing: -0.01em; }
+  .hero-marca-nome b { font-weight: 760; }
+  .hero-marca-por { padding-left: 14px; border-left: 1px solid rgb(255 255 255 / 0.4); font-size: clamp(0.78rem, 0.74rem + 0.15vw, 0.88rem); font-weight: 550; color: #eef5fe; letter-spacing: 0.01em; }
   .hero-titulo { color: #fff; font-size: clamp(1.9rem, 0.9rem + 2.7vw, 3.25rem); line-height: 1.06; letter-spacing: -0.03em; max-width: 17ch; font-weight: 780; }
   .hero-sub { margin-top: 20px; font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem); line-height: 1.55; color: #eef5fe; max-width: 46ch; }
   .hero-cta { margin-top: 32px; }
@@ -67,7 +72,11 @@ const { hero, faixaConfianca } = site;
     .hero { --sobra: 120px; }
     .hero-in { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 28px; }
     .hero-texto { padding-bottom: 0; display: flex; flex-direction: column; align-items: center; }
-    .hero-titulo { max-width: 18ch; }
+    .hero-marca { display: inline-flex; align-items: center; gap: 14px; margin-bottom: clamp(18px, 2vw, 24px); color: #fff; line-height: 1; }
+  .hero-marca-nome { font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.7rem); font-weight: 400; letter-spacing: -0.01em; }
+  .hero-marca-nome b { font-weight: 760; }
+  .hero-marca-por { padding-left: 14px; border-left: 1px solid rgb(255 255 255 / 0.4); font-size: clamp(0.78rem, 0.74rem + 0.15vw, 0.88rem); font-weight: 550; color: #eef5fe; letter-spacing: 0.01em; }
+  .hero-titulo { max-width: 18ch; }
     .hero-cta { margin-top: 24px; }
     .hero-aparelho :global(.cel) { --w: min(68vw, 280px); }
     .hero-ondas > div { left: 50%; top: 100%; }

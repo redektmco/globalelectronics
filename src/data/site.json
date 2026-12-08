@@ -18,17 +18,17 @@
   "seo": {
     "url": "https://lp.globalelectronics.com.br",
     "titulo": "Cubas Ultrassônicas Cleansonic | Pronta Entrega | Global Electronics",
-    "descricao": "Cubas ultrassônicas digitais com aquecimento, de 0,8 a 30 litros. Pronta entrega de Sorocaba/SP, nota fiscal e atendimento técnico humano pelo WhatsApp."
+    "descricao": "Cubas ultrassônicas Cleansonic digitais com aquecimento, de 0,8 a 30 litros. Pronta entrega de Sorocaba/SP, nota fiscal e atendimento técnico humano pelo WhatsApp."
   },
   "hero": {
     "titulo": "Automatize a limpeza de peças e ganhe mais produtividade na sua operação.",
-    "subtitulo": "Conheça as cubas ultrassônicas da Global Electronics e encontre o modelo ideal para sua operação, com atendimento técnico especializado.",
+    "subtitulo": "Conheça as cubas ultrassônicas Cleansonic, da Global Electronics, e encontre o modelo ideal para sua operação, com atendimento técnico especializado.",
     "botao": "Ver opções de cubas",
     "video": {
       "youtube": "PuC8pNEZR7k",
-      "mp4": "",
+      "mp4": "/video/hero-cleansonic.mp4",
       "titulo": "Cuba ultrassônica Cleansonic em uso",
-      "posterVertical": ""
+      "posterVertical": "/video/hero-cleansonic.webp"
     }
   },
   "faixaConfianca": [
@@ -83,7 +83,7 @@
     ]
   },
   "vitrine": {
-    "titulo": "Encontre a cuba ultrassônica ideal para sua operação.",
+    "titulo": "Encontre a cuba ultrassônica Cleansonic ideal para sua operação.",
     "subtitulo": "Conheça os modelos disponíveis e escolha a capacidade que melhor atende às suas necessidades.",
     "botao": "Consultar no WhatsApp",
     "pixPadraoPercentual": 0,
@@ -96,7 +96,7 @@
     {
       "id": "cuba-0-8l",
       "pasta": "08",
-      "nome": "Cuba Ultrassônica Digital 0,8 Litro",
+      "nome": "Cuba Ultrassônica Cleansonic 0,8 Litro",
       "capacidade": "0,8 L",
       "uso": "Óculos, joias, relógios e próteses",
       "specs": "40 kHz · 60 W",
@@ -114,7 +114,7 @@
     {
       "id": "cuba-1-3l",
       "pasta": "13",
-      "nome": "Cuba Ultrassônica Digital 1,3 Litros",
+      "nome": "Cuba Ultrassônica Cleansonic 1,3 Litros",
       "capacidade": "1,3 L",
       "uso": "Componentes e itens pequenos",
       "specs": "40 kHz · 60 W · aquece até 80 °C",
@@ -132,7 +132,7 @@
     {
       "id": "cuba-3-2l",
       "pasta": "32",
-      "nome": "Cuba Ultrassônica Digital 3,2 Litros",
+      "nome": "Cuba Ultrassônica Cleansonic 3,2 Litros",
       "capacidade": "3,2 L",
       "uso": "Bancadas, clínicas e laboratórios",
       "specs": "40 kHz · 120 W · aquece até 80 °C",
@@ -150,7 +150,7 @@
     {
       "id": "cuba-6-5l",
       "pasta": "65",
-      "nome": "Cuba Ultrassônica Digital 6,5 Litros",
+      "nome": "Cuba Ultrassônica Cleansonic 6,5 Litros",
       "capacidade": "6,5 L",
       "uso": "Peças e componentes médios",
       "specs": "40 kHz · 180 W · aquece até 80 °C",
@@ -168,7 +168,7 @@
     {
       "id": "cuba-10l",
       "pasta": "10",
-      "nome": "Cuba Ultrassônica Digital 10 Litros",
+      "nome": "Cuba Ultrassônica Cleansonic 10 Litros",
       "capacidade": "10 L",
       "uso": "Oficinas e assistências técnicas",
       "specs": "40 kHz · 180/360 W · aquece até 80 °C",
@@ -186,7 +186,7 @@
     {
       "id": "cuba-15l",
       "pasta": "15",
-      "nome": "Cuba Ultrassônica Digital 15 Litros",
+      "nome": "Cuba Ultrassônica Cleansonic 15 Litros",
       "capacidade": "15 L",
       "uso": "Autopeças e manutenção",
       "specs": "40 kHz · 360 W · aquece até 80 °C",
@@ -204,7 +204,7 @@
     {
       "id": "cuba-22l",
       "pasta": "22",
-      "nome": "Cuba Ultrassônica Digital 22 Litros",
+      "nome": "Cuba Ultrassônica Cleansonic 22 Litros",
       "capacidade": "22 L",
       "uso": "Peças grandes e lotes",
       "specs": "40 kHz · 240/480 W · aquece até 80 °C",
@@ -222,7 +222,7 @@
     {
       "id": "cuba-30l",
       "pasta": "30",
-      "nome": "Cuba Ultrassônica Digital 30 Litros",
+      "nome": "Cuba Ultrassônica Cleansonic 30 Litros",
       "capacidade": "30 L",
       "uso": "Operações em escala e indústria",
       "specs": "40 kHz · 600 W · aquece até 80 °C",
